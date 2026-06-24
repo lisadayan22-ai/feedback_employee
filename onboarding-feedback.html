@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>טופס פידבק אונבורדינג</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --border: #E0DDD6;
+    --border-focus: #6B5CF6;
+    --text-primary: #1A1A2E;
+    --text-secondary: #6B6B7B;
+    --accent: #6B5CF6;
+    --accent-light: #EDE9FE;
+    --success: #10B981;
+    --success-light: #D1FAE5;
+    --section-marker: #F0EDF9;
+    --star-active: #F59E0B;
+    --star-inactive: #E5E7EB;
+  }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* Header */
+  .header {
+    background: var(--text-primary);
+    color: white;
+    padding: 40px 24px 32px;
+    text-align: center;
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #A78BFA;
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .header p {
+    font-size: 14px;
+    color: #C4C4D4;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Progress */
+  .progress-bar-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6B5CF6, #A78BFA);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-pct {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 36px;
+    text-align: left;
+  }
+
+  /* Main container */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+  }
+
+  /* Section */
+  .section {
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .section:focus-within {
+    box-shadow: 0 0 0 3px var(--accent-light);
+  }
+
+  .section-header {
+    background: var(--section-marker);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .section-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* Field */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+
+  .field-label .req {
+    color: #EF4444;
+    margin-right: 2px;
+  }
+
+  .field-hint {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: -4px;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  select,
+  textarea {
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    width: 100%;
+    transition: border-color 0.2s, background 0.2s;
+    direction: rtl;
+    outline: none;
+  }
+
+  input[type="text"]:focus,
+  input[type="date"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--accent);
+    background: white;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.6;
+  }
+
+  /* Radio / Checkbox group */
+  .radio-group, .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .radio-option, .checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 14px;
+    user-select: none;
+  }
+
+  .radio-option:hover, .checkbox-option:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .radio-option input, .checkbox-option input {
+    width: auto;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+  }
+
+  .radio-option.selected, .checkbox-option.selected {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    font-weight: 600;
+  }
+
+  /* Star rating */
+  .star-group {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .star-group input { display: none; }
+
+  .star-group label {
+    font-size: 32px;
+    cursor: pointer;
+    color: var(--star-inactive);
+    transition: color 0.15s, transform 0.1s;
+    line-height: 1;
+  }
+
+  .star-group label:hover,
+  .star-group label:hover ~ label,
+  .star-group input:checked ~ label {
+    color: var(--star-active);
+  }
+
+  .star-group label:hover { transform: scale(1.2); }
+
+  .star-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  /* Two-col grid for personal info */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 540px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  /* Submit button */
+  .submit-wrap {
+    text-align: center;
+    margin-top: 32px;
+  }
+
+  .btn-submit {
+    font-family: 'Heebo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6B5CF6, #8B5CF6);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 16px 48px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(107, 92, 246, 0.35);
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(107, 92, 246, 0.45);
+  }
+
+  .btn-submit:active { transform: translateY(0); }
+
+  .submit-wrap {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-email {
+    background: linear-gradient(135deg, #059669, #10B981);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+  }
+
+  .btn-email:hover {
+    box-shadow: 0 8px 28px rgba(16, 185, 129, 0.45);
+  }
+
+  /* Success screen */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 24px;
+  }
+
+  .success-screen.visible { display: block; }
+
+  .success-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--success-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 32px;
+  }
+
+  .success-screen h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .success-screen p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  /* Form wrapper toggle */
+  #form-wrapper.hidden { display: none; }
+
+  /* Required field indicator */
+  .required-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: left;
+    margin-bottom: -8px;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,26,46,0.55);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 20px;
+    padding: 36px 32px 28px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+    animation: pop-in 0.25s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  @keyframes pop-in {
+    from { transform: scale(0.88); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+  }
+
+  .modal-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--success-light);
+    color: var(--success);
+    border-radius: 50%;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .modal-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .modal-btn {
+    font-family: 'Heebo', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    text-align: right;
+    transition: border-color 0.18s, background 0.18s, transform 0.12s;
+    background: var(--bg);
+    width: 100%;
+  }
+
+  .modal-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    transform: translateY(-1px);
+  }
+
+  .modal-btn.primary { border-color: var(--accent); background: var(--accent-light); }
+
+  .modal-btn-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .modal-btn span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .modal-btn strong { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+  .modal-btn small  { font-size: 12px; color: var(--text-secondary); }
+
+  .modal-close {
+    font-family: 'Heebo', sans-serif;
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: color 0.15s, background 0.15s;
+  }
+
+  .modal-close:hover { color: var(--text-primary); background: var(--bg); }
+
+  /* Toast */
+  .copy-toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1A1A2E;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 9999;
+  }
+
+  .copy-toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Print styles */
+  @media print {
+    .progress-bar-wrap, .submit-wrap, .modal-overlay, .header { display: none !important; }
+    body { background: white; }
+    .section { border: 1px solid #ccc; box-shadow: none; page-break-inside: avoid; }
+    .radio-option.selected { border-color: #333; background: #f0f0f0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">מתקתקות · כלי HR</div>
+  <h1>טופס פידבק אונבורדינג</h1>
+  <p>נשמח לשמוע איך חווית את תהליך הקליטה שלך. אין כאן תשובות נכונות או לא נכונות — רק פידבק אמיתי שיעזור לנו לשפר.</p>
+</div>
+
+<div class="progress-bar-wrap">
+  <span class="progress-label">התקדמות</span>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+  <span class="progress-pct" id="progress-pct">0%</span>
+</div>
+
+<div class="container">
+
+  <div id="form-wrapper">
+    <p class="required-note">* שדות חובה</p>
+
+    <!-- Section 1: Personal Details -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title">פרטים אישיים</div>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">שם העובד/ת <span class="req">*</span></label>
+            <input type="text" placeholder="שם מלא" data-required>
+          </div>
+          <div class="field">
+            <label class="field-label">תפקיד <span class="req">*</span></label>
+            <input type="text" placeholder="שם התפקיד" data-required>
+          </div>
+          <div class="field">
+            <label class="field-label">מחלקה</label>
+            <input type="text" placeholder="לדוגמה: מוצר, שיווק, R&D">
+          </div>
+          <div class="field">
+            <label class="field-label">מנהל/ת ישיר/ה</label>
+            <input type="text" placeholder="שם המנהל/ת">
+          </div>
+          <div class="field">
+            <label class="field-label">תאריך תחילת עבודה</label>
+            <input type="date">
+          </div>
+          <div class="field">
+            <label class="field-label">תאריך מילוי הטופס <span class="req">*</span></label>
+            <input type="date" id="fill-date" data-required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: General Experience -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title">חוויית הקליטה הכללית</div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="field-label">איך היית מדרג/ת את תהליך הקליטה שלך? <span class="req">*</span></label>
+          <div class="radio-group" data-required>
+            <label class="radio-option"><input type="radio" name="overall" value="מצוין"> מצוין</label>
+            <label class="radio-option"><input type="radio" name="overall" value="טוב"> טוב</label>
+            <label class="radio-option"><input type="radio" name="overall" value="בינוני"> בינוני</label>
+            <label class="radio-option"><input type="radio" name="overall" value="לא מספיק ברור"> לא מספיק ברור</label>
+            <label class="radio-option"><input type="radio" name="overall" value="טעון שיפור"> טעון שיפור משמעותי</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">בכמה מילים — איך חווית את הכניסה שלך לחברה?</label>
+          <textarea placeholder="תאר/י את הרגשתך..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">מה עבד טוב בתהליך הקליטה?</label>
+          <textarea placeholder="מה הכי הועיל לך?"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">מה היה חסר לך בתחילת הדרך?</label>
+          <textarea placeholder="מה היית צריך/ה ולא קיבלת?"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">האם הרגשת שיש לך כתובת ברורה לשאלות? <span class="req">*</span></label>
+          <div class="radio-group" data-required>
+            <label class="radio-option"><input type="radio" name="address" value="כן"> כן</label>
+            <label class="radio-option"><input type="radio" name="address" value="חלקית"> חלקית</label>
+            <label class="radio-option"><input type="radio" name="address" value="לא"> לא</label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section 3: Role Clarity -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-title">בהירות התפקיד והציפיות</div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="field-label">עד כמה ברור לך מה מצופה ממך בתפקיד? <span class="req">*</span></label>
+          <div class="field-hint">1 = לא ברור בכלל &nbsp;|&nbsp; 5 = ברור מאוד</div>
+          <div class="star-group">
+            <input type="radio" id="role1-5" name="role_clarity" value="5"><label for="role1-5" title="5">★</label>
+            <input type="radio" id="role1-4" name="role_clarity" value="4"><label for="role1-4" title="4">★</label>
+            <input type="radio" id="role1-3" name="role_clarity" value="3"><label for="role1-3" title="3">★</label>
+            <input type="radio" id="role1-2" name="role_clarity" value="2"><label for="role1-2" title="2">★</label>
+            <input type="radio" id="role1-1" name="role_clarity" value="1"><label for="role1-1" title="1">★</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">האם תחומי האחריות שלך הוסברו בצורה מספקת?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="responsibility" value="כן"> כן</label>
+            <label class="radio-option"><input type="radio" name="responsibility" value="חלקית"> חלקית</label>
+            <label class="radio-option"><input type="radio" name="responsibility" value="לא"> לא</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">מה עדיין לא מספיק ברור לך לגבי התפקיד?</label>
+          <textarea placeholder="פרט/י..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">האם ברור לך איך מודדים הצלחה בתפקיד שלך?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="success_metrics" value="כן"> כן</label>
+            <label class="radio-option"><input type="radio" name="success_metrics" value="חלקית"> חלקית</label>
+            <label class="radio-option"><input type="radio" name="success_metrics" value="לא"> לא</label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section 4: Training & Tools -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-title">הדרכות, ידע וכלים</div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="field-label">האם קיבלת את ההדרכות שהיית צריך/ה? <span class="req">*</span></label>
+          <div class="radio-group" data-required>
+            <label class="radio-option"><input type="radio" name="training" value="כן"> כן</label>
+            <label class="radio-option"><input type="radio" name="training" value="חלקית"> חלקית</label>
+            <label class="radio-option"><input type="radio" name="training" value="לא"> לא</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">אילו הדרכות היו הכי מועילות?</label>
+          <textarea placeholder="ציין/י הדרכות ספציפיות..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">אילו הדרכות היו חסרות או לא מספיק ברורות?</label>
+          <textarea placeholder="מה היה חסר?"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">האם קיבלת גישה לכל המערכות והכלים בזמן?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="tools_access" value="כן"> כן</label>
+            <label class="radio-option"><input type="radio" name="tools_access" value="חלקית"> חלקית</label>
+            <label class="radio-option"><input type="radio" name="tools_access" value="לא"> לא</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">עד כמה את/ה מרגיש/ה בטוח/ה להשתמש במערכות המרכזיות?</label>
+          <div class="field-hint">1 = לא בטוח/ה בכלל &nbsp;|&nbsp; 5 = בטוח/ה מאוד</div>
+          <div class="star-group">
+            <input type="radio" id="tools5" name="tools_confidence" value="5"><label for="tools5">★</label>
+            <input type="radio" id="tools4" name="tools_confidence" value="4"><label for="tools4">★</label>
+            <input type="radio" id="tools3" name="tools_confidence" value="3"><label for="tools3">★</label>
+            <input type="radio" id="tools2" name="tools_confidence" value="2"><label for="tools2">★</label>
+            <input type="radio" id="tools1" name="tools_confidence" value="1"><label for="tools1">★</label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section 5: Manager Support -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <div class="section-title">ליווי מהמנהל/ת הישיר/ה</div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="field-label">האם קיבלת מספיק ליווי מהמנהל/ת הישיר/ה? <span class="req">*</span></label>
+          <div class="radio-group" data-required>
+            <label class="radio-option"><input type="radio" name="manager_support" value="כן"> כן</label>
+            <label class="radio-option"><input type="radio" name="manager_support" value="חלקית"> חלקית</label>
+            <label class="radio-option"><input type="radio" name="manager_support" value="לא"> לא</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">מה עזר לך בליווי שקיבלת?</label>
+          <textarea placeholder="מה המנהל/ת עשה/תה שעזר לך?"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">מה היית צריך/ה לקבל יותר מהמנהל/ת?</label>
+          <textarea placeholder="פרט/י..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">באיזו תדירות כדאי לקיים צ׳ק־אין עם עובד/ת חדש/ה?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="checkin_freq" value="כל יום בשבוע הראשון"> כל יום בשבוע הראשון</label>
+            <label class="radio-option"><input type="radio" name="checkin_freq" value="פעמיים בשבוע"> פעמיים בשבוע</label>
+            <label class="radio-option"><input type="radio" name="checkin_freq" value="פעם בשבוע"> פעם בשבוע</label>
+            <label class="radio-option"><input type="radio" name="checkin_freq" value="פעם בשבועיים"> פעם בשבועיים</label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section 6: Team Connection -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <div class="section-title">חיבור לצוות ולחברה</div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="field-label">עד כמה הרגשת מחובר/ת לצוות? <span class="req">*</span></label>
+          <div class="field-hint">1 = בכלל לא &nbsp;|&nbsp; 5 = מחובר/ת מאוד</div>
+          <div class="star-group">
+            <input type="radio" id="team5" name="team_connection" value="5"><label for="team5">★</label>
+            <input type="radio" id="team4" name="team_connection" value="4"><label for="team4">★</label>
+            <input type="radio" id="team3" name="team_connection" value="3"><label for="team3">★</label>
+            <input type="radio" id="team2" name="team_connection" value="2"><label for="team2">★</label>
+            <input type="radio" id="team1" name="team_connection" value="1"><label for="team1">★</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">האם הרגשת חלק מהחברה כבר בתחילת הדרך?</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="belonging" value="כן"> כן</label>
+            <label class="radio-option"><input type="radio" name="belonging" value="חלקית"> חלקית</label>
+            <label class="radio-option"><input type="radio" name="belonging" value="לא"> לא</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">מה היה יכול לעזור לך להרגיש יותר שייכות?</label>
+          <textarea placeholder="רעיונות, הצעות..."></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section 7: Pace & Confidence -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <div class="section-title">עומס, קצב וביטחון</div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="field-label">איך היה קצב הקליטה עבורך? <span class="req">*</span></label>
+          <div class="radio-group" data-required>
+            <label class="radio-option"><input type="radio" name="pace" value="איטי מדי"> איטי מדי</label>
+            <label class="radio-option"><input type="radio" name="pace" value="מדויק"> מדויק</label>
+            <label class="radio-option"><input type="radio" name="pace" value="מהיר מדי"> מהיר מדי</label>
+            <label class="radio-option"><input type="radio" name="pace" value="עמוס ולא מסודר"> עמוס ולא מספיק מסודר</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">עד כמה את/ה מרגיש/ה בטוח/ה לבצע את התפקיד כרגע? <span class="req">*</span></label>
+          <div class="field-hint">1 = לא בטוח/ה &nbsp;|&nbsp; 5 = בטוח/ה מאוד</div>
+          <div class="star-group">
+            <input type="radio" id="conf5" name="job_confidence" value="5"><label for="conf5">★</label>
+            <input type="radio" id="conf4" name="job_confidence" value="4"><label for="conf4">★</label>
+            <input type="radio" id="conf3" name="job_confidence" value="3"><label for="conf3">★</label>
+            <input type="radio" id="conf2" name="job_confidence" value="2"><label for="conf2">★</label>
+            <input type="radio" id="conf1" name="job_confidence" value="1"><label for="conf1">★</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">באילו תחומים את/ה עדיין מרגיש/ה חוסר ביטחון?</label>
+          <textarea placeholder="פרט/י..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">מה יעזור לך להרגיש יותר בטוח/ה בתפקיד?</label>
+          <textarea placeholder="הצעות לשיפור..."></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section 8: Open Questions -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">8</div>
+        <div class="section-title">שאלות פתוחות לשיפור</div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="field-label">מה הדבר הכי טוב שהיה בתהליך האונבורדינג שלך?</label>
+          <textarea placeholder="מה הכי בלט לטובה?"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">מה הדבר שהכי כדאי לשפר לעובד/ת הבא/ה?</label>
+          <textarea placeholder="המלצה חשובה לשיפור..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">מה את/ה יודע/ת היום שהיית שמח/ה לדעת ביום הראשון? <span class="req">*</span></label>
+          <textarea placeholder="תובנה מרכזית שהיה חשוב לקבל מוקדם..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">האם היה רגע שבו הרגשת מבולבל/ת, לבד או לא בטוח/ה?</label>
+          <textarea placeholder="מתי ולמה? כל פרט יעזור לנו לשפר."></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button class="btn-submit" onclick="submitForm('modal')">סיימתי — שמור / הדפס</button>
+      <button class="btn-submit btn-email" onclick="submitForm('email')">📧 שליחה במייל</button>
+    </div>
+  </div>
+
+  <!-- Copy Toast -->
+  <div class="copy-toast" id="copy-toast">
+    ✓ הסיכום הועתק ללוח — פשוט הדבק במייל (Ctrl+V / Cmd+V)
+  </div>
+
+  <!-- Action Modal -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-icon">✓</div>
+      <h2 class="modal-title">המשוב מולא בהצלחה</h2>
+      <p class="modal-desc">בחר/י איך לשמור את הטופס המלא:</p>
+      <div class="modal-actions">
+        <button class="modal-btn primary" onclick="saveAsHTML()">
+          <span class="modal-btn-icon">⬇</span>
+          <span>
+            <strong>שמירה כקובץ</strong>
+            <small>הורדת קובץ HTML למחשב</small>
+          </span>
+        </button>
+        <button class="modal-btn secondary" onclick="printForm()">
+          <span class="modal-btn-icon">🖨</span>
+          <span>
+            <strong>הדפסה / שמירה כ-PDF</strong>
+            <small>פתיחת דיאלוג הדפסה</small>
+          </span>
+        </button>
+      </div>
+      <button class="modal-close" onclick="closeModal()">חזרה לטופס</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Progress tracking
+  function updateProgress() {
+    const allRequiredFields = document.querySelectorAll('[data-required]');
+    const allInputs = document.querySelectorAll('input, textarea, select');
+    let filled = 0;
+    let total = allInputs.length;
+
+    allInputs.forEach(inp => {
+      if (inp.type === 'radio' || inp.type === 'checkbox') {
+        // count group once
+      } else if (inp.value.trim()) {
+        filled++;
+      }
+    });
+
+    // Count radio groups
+    const radioGroups = {};
+    document.querySelectorAll('input[type="radio"]').forEach(r => {
+      radioGroups[r.name] = radioGroups[r.name] || false;
+      if (r.checked) radioGroups[r.name] = true;
+    });
+
+    const groupNames = Object.keys(radioGroups);
+    groupNames.forEach(g => { if (radioGroups[g]) filled++; });
+    total = document.querySelectorAll('input[type="text"], input[type="date"], select, textarea').length + groupNames.length;
+
+    const pct = Math.round((filled / total) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = pct + '%';
+  }
+
+  // Radio option highlight
+  document.querySelectorAll('.radio-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const name = opt.querySelector('input').name;
+      document.querySelectorAll(`.radio-option input[name="${name}"]`).forEach(r => {
+        r.closest('.radio-option').classList.remove('selected');
+      });
+      opt.classList.add('selected');
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll('input, textarea, select').forEach(el => {
+    el.addEventListener('change', updateProgress);
+    el.addEventListener('input', updateProgress);
+  });
+
+  function submitForm(action) {
+    const required = document.querySelectorAll('[data-required]');
+    let valid = true;
+    let firstInvalid = null;
+
+    required.forEach(el => {
+      if (el.tagName === 'DIV') {
+        const inputs = el.querySelectorAll('input');
+        const anyChecked = Array.from(inputs).some(i => i.checked);
+        if (!anyChecked) {
+          el.style.outline = '2px solid #EF4444';
+          el.style.borderRadius = '10px';
+          if (!firstInvalid) firstInvalid = el;
+          valid = false;
+        } else {
+          el.style.outline = '';
+        }
+      } else {
+        if (!el.value.trim()) {
+          el.style.borderColor = '#EF4444';
+          if (!firstInvalid) firstInvalid = el;
+          valid = false;
+        } else {
+          el.style.borderColor = '';
+        }
+      }
+    });
+
+    if (!valid) {
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      alert('נא למלא את כל שדות החובה המסומנים באדום.');
+      return;
+    }
+
+    if (action === 'email') {
+      sendEmail();
+    } else {
+      document.getElementById('modal-overlay').classList.add('open');
+    }
+  }
+
+  function buildSummary() {
+    const lines = [];
+
+    // Text inputs & textareas
+    document.querySelectorAll('.section').forEach(section => {
+      const title = section.querySelector('.section-title');
+      if (title) lines.push('\n=== ' + title.textContent + ' ===');
+
+      section.querySelectorAll('.field').forEach(field => {
+        const label = field.querySelector('.field-label');
+        if (!label) return;
+        const labelText = label.textContent.replace('*','').trim();
+
+        // Text / date input
+        const textInput = field.querySelector('input[type="text"], input[type="date"], select');
+        if (textInput && textInput.value.trim()) {
+          lines.push(labelText + ': ' + textInput.value.trim());
+          return;
+        }
+
+        // Textarea
+        const ta = field.querySelector('textarea');
+        if (ta && ta.value.trim()) {
+          lines.push(labelText + ':\n' + ta.value.trim());
+          return;
+        }
+
+        // Radio
+        const checked = field.querySelector('input[type="radio"]:checked');
+        if (checked) {
+          // star rating — show number
+          const isStarGroup = field.querySelector('.star-group');
+          if (isStarGroup) {
+            lines.push(labelText + ': ' + checked.value + '/5');
+          } else {
+            lines.push(labelText + ': ' + checked.value);
+          }
+          return;
+        }
+      });
+    });
+
+    return lines.join('\n');
+  }
+
+  function sendEmail() {
+    const summary = buildSummary();
+    const nameField = document.querySelector('input[type="text"]');
+    const name = nameField ? nameField.value.trim() : '';
+    const subject = encodeURIComponent('פידבק אונבורדינג' + (name ? ' — ' + name : ''));
+
+    // Copy summary to clipboard, then open blank email
+    navigator.clipboard.writeText(summary).then(() => {
+      showCopyToast();
+      setTimeout(() => {
+        window.location.href = 'mailto:?subject=' + subject;
+      }, 400);
+    }).catch(() => {
+      // Fallback: prompt to copy manually
+      const ta = document.createElement('textarea');
+      ta.value = summary;
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showCopyToast();
+      setTimeout(() => {
+        window.location.href = 'mailto:?subject=' + subject;
+      }, 400);
+    });
+  }
+
+  function showCopyToast() {
+    const toast = document.getElementById('copy-toast');
+    toast.classList.add('visible');
+    setTimeout(() => toast.classList.remove('visible'), 3500);
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  function collectFormData() {
+    // Bake current answers into a static HTML snapshot
+    const clone = document.documentElement.cloneNode(true);
+
+    // Fill text inputs
+    clone.querySelectorAll('input[type="text"], input[type="date"], textarea').forEach((el, i) => {
+      const live = document.querySelectorAll('input[type="text"], input[type="date"], textarea')[i];
+      if (live) el.value = live.value;
+    });
+
+    // Fill selects
+    clone.querySelectorAll('select').forEach((el, i) => {
+      const live = document.querySelectorAll('select')[i];
+      if (live) el.value = live.value;
+    });
+
+    // Check radios
+    clone.querySelectorAll('input[type="radio"]').forEach((el, i) => {
+      const live = document.querySelectorAll('input[type="radio"]')[i];
+      if (live && live.checked) el.setAttribute('checked', 'checked');
+    });
+
+    // Mark selected radio-option divs
+    clone.querySelectorAll('.radio-option').forEach((el, i) => {
+      const live = document.querySelectorAll('.radio-option')[i];
+      if (live && live.classList.contains('selected')) el.classList.add('selected');
+    });
+
+    // Remove modal and progress from snapshot
+    const modal = clone.querySelector('.modal-overlay');
+    if (modal) modal.remove();
+
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  function saveAsHTML() {
+    const html = collectFormData();
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'פידבק-אונבורדינג.html';
+    a.click();
+    URL.revokeObjectURL(url);
+    closeModal();
+  }
+
+  function printForm() {
+    closeModal();
+    setTimeout(() => window.print(), 200);
+  }
+
+  updateProgress();
+  const fillDate = document.getElementById('fill-date');
+  if (fillDate) fillDate.value = new Date().toISOString().split('T')[0];
+</script>
+
+</body>
+</html>
